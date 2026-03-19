@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GT CARGAS · Content Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-900: #042C53;
+    --blue-800: #0C447C;
+    --blue-600: #185FA5;
+    --blue-400: #378ADD;
+    --blue-100: #B5D4F4;
+    --blue-50:  #E6F1FB;
+    --green-800: #27500A;
+    --green-600: #3B6D11;
+    --green-50:  #EAF3DE;
+    --amber-600: #BA7517;
+    --amber-50:  #FAEEDA;
+    --gray-900: #1a1a1a;
+    --gray-700: #3a3a3a;
+    --gray-500: #6b6b6b;
+    --gray-300: #c8c8c8;
+    --gray-100: #f0f0f0;
+    --gray-50:  #f8f8f6;
+    --white: #ffffff;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    box-shadow: var(--shadow-sm);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    background: var(--blue-600);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .logo-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+    letter-spacing: -0.3px;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 400;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-powered {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--blue-600);
+    background: var(--blue-50);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--blue-100);
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    display: flex;
+    gap: 2px;
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    margin-bottom: 2rem;
+  }
+  .tab {
+    flex: 1;
+    padding: 9px 16px;
+    border: none;
+    background: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--gray-700); background: rgba(255,255,255,0.6); }
+  .tab.active {
+    background: var(--white);
+    color: var(--blue-600);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel { display: none; animation: fadeIn 0.2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 12px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-100);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── STRATEGY ── */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+  .phase-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-100);
+    padding: 1.1rem;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.18s;
+  }
+  .phase-card:hover { box-shadow: var(--shadow-md); }
+  .phase-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .b-blue   { background: var(--blue-50);   color: var(--blue-800); }
+  .b-amber  { background: var(--amber-50);  color: var(--amber-600); }
+  .b-green  { background: var(--green-50);  color: var(--green-600); }
+  .phase-title { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .phase-desc { font-size: 12px; color: var(--gray-500); line-height: 1.55; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+  .pillar {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-left: 3px solid var(--blue-400);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .pillar-num { font-size: 10px; font-family: var(--mono); color: var(--gray-300); margin-bottom: 4px; }
+  .pillar-name { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+  .pillar-pct {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--mono);
+    background: var(--blue-50);
+    color: var(--blue-600);
+    padding: 1px 7px;
+    border-radius: 100px;
+    margin-bottom: 6px;
+  }
+  .pillar-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+
+  .net-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .net-card {
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    border: 1px solid transparent;
+  }
+  .net-li { background: var(--blue-50); border-color: var(--blue-100); }
+  .net-ig { background: #fbeaf0; border-color: #f4c0d1; }
+  .net-fb { background: var(--blue-50); border-color: var(--blue-100); }
+  .net-name { font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+  .net-li .net-name { color: var(--blue-800); }
+  .net-ig .net-name { color: #72243E; }
+  .net-fb .net-name { color: var(--blue-800); }
+  .net-desc { font-size: 12px; line-height: 1.5; }
+  .net-li .net-desc { color: var(--blue-600); }
+  .net-ig .net-desc { color: #993556; }
+  .net-fb .net-desc { color: var(--blue-600); }
+
+  /* ── CALENDAR ── */
+  .post-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .post-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gray-200);
+    transition: background 0.18s;
+  }
+  .post-card:hover { box-shadow: var(--shadow-md); border-color: var(--gray-200); }
+  .post-card:hover::before { background: var(--blue-400); }
+  .post-card.selected { border-color: var(--blue-400); box-shadow: var(--shadow-md); }
+  .post-card.selected::before { background: var(--blue-600); }
+  .post-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .post-day { font-size: 11px; font-family: var(--mono); font-weight: 500; color: var(--gray-400); min-width: 65px; }
+  .net-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+  .np-li { background: var(--blue-50); color: var(--blue-800); }
+  .np-ig { background: #fbeaf0; color: #72243E; }
+  .np-fb { background: var(--blue-50); color: var(--blue-900); }
+  .post-pillar-tag {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--gray-400);
+    font-style: italic;
+  }
+  .post-title { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 5px; }
+  .post-hook { font-size: 12px; color: var(--gray-500); line-height: 1.5; margin-bottom: 8px; }
+  .post-cta { font-size: 11px; color: var(--blue-600); font-weight: 500; }
+  .gen-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue-600);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .gen-copy-btn:hover { background: var(--blue-100); }
+
+  /* ── GENERATOR ── */
+  .gen-form {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--gray-500); text-transform: uppercase; }
+  select, textarea, input[type=text] {
+    font-family: var(--font);
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    width: 100%;
+  }
+  select:focus, textarea:focus { border-color: var(--blue-400); box-shadow: 0 0 0 3px rgba(55,138,221,0.12); background: var(--white); }
+  textarea { resize: vertical; min-height: 75px; line-height: 1.5; }
+
+  .gen-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--blue-600);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.2px;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gen-btn:hover:not(:disabled) { background: var(--blue-800); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+  .gen-btn:active:not(:disabled) { transform: translateY(0); }
+  .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .output-wrap {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+    background: var(--gray-50);
+  }
+  .output-title { font-size: 12px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; }
+  .output-actions { display: flex; gap: 6px; }
+  .act-btn {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font);
+  }
+  .act-btn:hover { background: var(--gray-100); border-color: var(--gray-300); }
+  .act-btn.primary { background: var(--blue-600); color: white; border-color: var(--blue-600); }
+  .act-btn.primary:hover { background: var(--blue-800); }
+  .output-body { padding: 1.25rem; min-height: 160px; }
+  .output-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    gap: 10px;
+    color: var(--gray-300);
+  }
+  .placeholder-icon { font-size: 28px; }
+  .placeholder-text { font-size: 13px; text-align: center; line-height: 1.5; }
+  .output-text { font-size: 14px; line-height: 1.75; color: var(--gray-900); white-space: pre-wrap; }
+
+  /* loading */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .dots-loader { display: flex; gap: 5px; align-items: center; justify-content: center; min-height: 140px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-300); animation: bounce 1.2s ease-in-out infinite; }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,80%,100%{transform:scale(0.6);opacity:0.3} 40%{transform:scale(1);opacity:1} }
+
+  /* network output badge */
+  .network-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .nb-li { background: var(--blue-50); color: var(--blue-800); }
+  .nb-ig { background: #fbeaf0; color: #72243E; }
+  .nb-fb { background: var(--blue-50); color: var(--blue-900); }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--gray-900);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .phase-grid, .net-grid { grid-template-columns: 1fr; }
+    .pillars-grid, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shell { padding: 1rem 1rem 3rem; }
+    .topbar { padding: 0 1rem; }
+  }
+  @media (max-width: 400px) {
+    .pillars-grid, .form-grid { grid-template-columns: 1fr; }
+    .tabs-wrap { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">GT</div>
+    <div>
+      <div class="logo-text">GT CARGAS</div>
+      <div class="logo-sub">Content Studio</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="badge-powered">powered by Claude AI</span>
+  </div>
+</div>
+
+<div class="shell">
+
+  <div class="tabs-wrap">
+    <button class="tab active" onclick="switchTab('strategy')">Estrategia</button>
+    <button class="tab" onclick="switchTab('calendar')">Semana 1</button>
+    <button class="tab" onclick="switchTab('generator')">Generador de posts</button>
+  </div>
+
+  <!-- ══ STRATEGY ══ -->
+  <div id="panel-strategy" class="panel active">
+
+    <p class="sec-label">Fases de crecimiento · 6 meses</p>
+    <div class="phase-grid" style="margin-bottom:2rem;">
+      <div class="phase-card">
+        <span class="phase-badge b-blue">Mes 1–2 · Corto plazo</span>
+        <div class="phase-title">Posicionamiento base</div>
+        <div class="phase-desc">Establecer presencia, voz y autoridad en logística B2B en GBA. Contenido educativo y de confianza. Sin pauta todavía.</div>
+        <div class="tags">
+          <span class="tag">3x / semana</span>
+          <span class="tag">orgánico</span>
+          <span class="tag">LinkedIn + IG</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <span class="phase-badge b-amber">Mes 3–4 · Mediano plazo</span>
+        <div class="phase-title">Generación de leads</div>
+        <div class="phase-desc">Activar prueba social, casos de éxito y contenido que genere conversación con decisores B2B. Primera pauta mínima.</div>
+        <div class="tags">
+          <span class="tag">4x / semana</span>
+          <span class="tag">pauta mínima</span>
+          <span class="tag">lead magnet</span>
+        </div>
+      </div>
+      <div class="phase-card">
+        <span class="phase-badge b-green">Mes 5–6 · Escala</span>
+        <div class="phase-title">Conversión y escala</div>
+        <div class="phase-desc">Campañas de retargeting, testimonios en video, ads segmentados por rubro. Leads calificados en piloto automático.</div>
+        <div class="tags">
+          <span class="tag">ads activos</span>
+          <span class="tag">retargeting</span>
+          <span class="tag">video</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="sec-label">Los 4 pilares de contenido</p>
+    <div class="pillars-grid" style="margin-bottom:2rem;">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-name">Autoridad logística</div>
+        <span class="pillar-pct">30%</span>
+        <div class="pillar-desc">Educación sobre logística B2B, errores comunes, tendencias del sector. Posiciona GT CARGAS como referente experto.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-name">Prueba social</div>
+        <span class="pillar-pct">25%</span>
+        <div class="pillar-desc">Casos de éxito, testimonios y métricas reales de clientes. El contenido que más convierte en B2B.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-name">Operación real</div>
+        <span class="pillar-pct">25%</span>
+        <div class="pillar-desc">Behind the scenes del equipo, rutas y entregas. Humaniza la marca y genera confianza antes del primer contacto.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-name">Captación directa</div>
+        <span class="pillar-pct">20%</span>
+        <div class="pillar-desc">Posts con CTA directo a cotizar o contactar. Frecuencia controlada para no saturar, pero siempre presente.</div>
+      </div>
+    </div>
+
+    <p class="sec-label">Red social por objetivo</p>
+    <div class="net-grid">
+      <div class="net-card net-li">
+        <div class="net-name">LinkedIn</div>
+        <div class="net-desc">Canal principal de leads B2B. Contenido de autoridad y captación directa. Los decisores están acá.</div>
+      </div>
+      <div class="net-card net-ig">
+        <div class="net-name">Instagram</div>
+        <div class="net-desc">Operación real y humanización. Reels de entregas, equipo y rutas. Construye confianza visual.</div>
+      </div>
+      <div class="net-card net-fb">
+        <div class="net-name">Facebook</div>
+        <div class="net-desc">Distribución del contenido de LinkedIn. Base para futuros ads segmentados a empresas de GBA.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ CALENDAR ══ -->
+  <div id="panel-calendar" class="panel">
+    <p class="sec-label">Semana 1 · Posicionamiento base — hacé clic en un post para generar el copy completo</p>
+    <div id="post-list"></div>
+  </div>
+
+  <!-- ══ GENERATOR ══ -->
+  <div id="panel-generator" class="panel">
+
+    <div class="gen-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Pilar de contenido</label>
+          <select id="sel-pillar">
+            <option value="autoridad">Autoridad logística</option>
+            <option value="prueba">Prueba social</option>
+            <option value="operacion">Operación real</option>
+            <option value="captacion">Captación directa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Red social</label>
+          <select id="sel-network">
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rubro objetivo</label>
+          <select id="sel-rubro">
+            <option value="distribuidoras y mayoristas">Distribuidoras / mayoristas</option>
+            <option value="limpieza e insumos">Limpieza / insumos</option>
+            <option value="alimentos y desayunos saludables">Alimentos / desayunos</option>
+            <option value="cosméticos y laboratorios">Cosméticos / laboratorio</option>
+            <option value="industria en general">Industria general</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label class="form-label">Dato o contexto específico (opcional)</label>
+        <textarea id="inp-topic" placeholder="Ej: Entregamos 200 pedidos por semana en zona sur GBA. Redujimos las demoras de un cliente un 40% en 60 días..."></textarea>
+      </div>
+      <button class="gen-btn" id="gen-btn" onclick="generatePost()">
+        <span id="btn-label">Generar post con IA</span>
+      </button>
+    </div>
+
+    <div class="output-wrap">
+      <div class="output-header">
+        <span class="output-title">Post generado</span>
+        <div class="output-actions" id="out-actions" style="display:none;">
+          <button class="act-btn" onclick="regenerate()">Regenerar</button>
+          <button class="act-btn primary" onclick="copyPost()">Copiar texto</button>
+        </div>
+      </div>
+      <div class="output-body" id="output-body">
+        <div class="output-placeholder" id="out-placeholder">
+          <div class="placeholder-icon">✦</div>
+          <div class="placeholder-text">Completá el formulario y hacé clic en<br><strong>Generar post con IA</strong></div>
+        </div>
+        <div id="out-network-badge" style="display:none;"></div>
+        <div class="output-text" id="out-text" style="display:none;"></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const POSTS = [
+  {
+    day:"Lunes",net:"LinkedIn",netClass:"np-li",
+    pillar:"Autoridad logística",
+    title:"El error más caro en logística B2B",
+    hook:"Las distribuidoras que más pierden dinero no lo hacen por el precio del flete — lo hacen por las entregas fallidas.",
+    cta:"¿Cuántos intentos de entrega fallida tiene tu operación por mes?"
+  },
+  {
+    day:"Miércoles",net:"Instagram",netClass:"np-ig",
+    pillar:"Operación real",
+    title:"Un día de entregas en zona sur GBA",
+    hook:"Reel: behind the scenes de la salida de ruta. Equipo, vehículos y preparación antes del primer envío del día.",
+    cta:"¿Cuánto tarda tu flete actual en salir? Nosotros salimos a las 7am."
+  },
+  {
+    day:"Jueves",net:"LinkedIn",netClass:"np-li",
+    pillar:"Prueba social",
+    title:"Cómo una distribuidora de limpieza redujo sus demoras",
+    hook:"Caso real: 150 entregas semanales, 30% de demoras. Después de 60 días trabajando juntos, bajó a menos del 5%.",
+    cta:"¿Trabajás con distribuidoras en GBA y querés resultados similares?"
+  },
+  {
+    day:"Viernes",net:"Facebook",netClass:"np-fb",
+    pillar:"Captación directa",
+    title:"Cotizá tu logística en 24 horas",
+    hook:"Si tu empresa hace más de 50 entregas por semana en GBA, podemos gestionar todo. Sin contratos largos, sin letra chica.",
+    cta:"Escribinos al WhatsApp o completá el formulario de contacto."
+  }
+];
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((b,i) => {
+    b.classList.toggle('active', ['strategy','calendar','generator'][i] === tab);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function renderCalendar() {
+  document.getElementById('post-list').innerHTML = POSTS.map((p,i) => `
+    <div class="post-card" id="pc-${i}">
+      <div class="post-meta">
+        <span class="post-day">${p.day}</span>
+        <span class="net-pill ${p.netClass}">${p.net}</span>
+        <span class="post-pillar-tag">${p.pillar}</span>
+      </div>
+      <div class="post-title">${p.title}</div>
+      <div class="post-hook">${p.hook}</div>
+      <div class="post-cta">CTA → ${p.cta}</div>
+      <button class="gen-copy-btn" onclick="genFromCalendar(${i})">
+        Generar copy completo →
+      </button>
+    </div>
+  `).join('');
+}
+
+function genFromCalendar(i) {
+  const p = POSTS[i];
+  document.querySelectorAll('.post-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('pc-' + i).classList.add('selected');
+  switchTab('generator');
+  const pillarMap = { 'Autoridad logística':'autoridad','Prueba social':'prueba','Operación real':'operacion','Captación directa':'captacion' };
+  const netVal = { 'LinkedIn':'LinkedIn','Instagram':'Instagram','Facebook':'Facebook' };
+  document.getElementById('sel-pillar').value = pillarMap[p.pillar] || 'autoridad';
+  document.getElementById('sel-network').value = netVal[p.net] || 'LinkedIn';
+  document.getElementById('inp-topic').value = `Título: "${p.title}". Hook: "${p.hook}". CTA: "${p.cta}"`;
+  generatePost();
+}
+
+async function generatePost() {
+  const pillar = document.getElementById('sel-pillar').value;
+  const network = document.getElementById('sel-network').value;
+  const rubro = document.getElementById('sel-rubro').value;
+  const topic = document.getElementById('inp-topic').value.trim();
+
+  const pillarMap = {
+    autoridad: 'educativo de autoridad sobre logística B2B',
+    prueba:    'de prueba social con caso de éxito o resultado real',
+    operacion: 'de humanización mostrando la operación real de la empresa',
+    captacion: 'de captación directa con CTA claro a contactar o cotizar'
+  };
+
+  const wordCount = { LinkedIn:'150-250 palabras', Instagram:'80-120 palabras', Facebook:'100-150 palabras' };
+
+  const prompt = `Sos el community manager de GT CARGAS, empresa de logística B2B puerta a puerta en Buenos Aires GBA. Gestionamos entregas para distribuidoras, mayoristas y empresas B2B.
+
+Generá un post de tipo ${pillarMap[pillar]} para ${network}, dirigido a empresas del rubro ${rubro}.
+
+${topic ? `Contexto o datos específicos a incluir: ${topic}` : ''}
+
+Requisitos:
+- Hook potente en la primera línea (lo más importante)
+- Tono profesional pero directo, no corporativo
+- Emojis estratégicos (máximo 5, solo donde suman)
+- CTA claro al final
+- 3-5 hashtags relevantes al final
+- Longitud: ${wordCount[network]}
+
+Devolvé SOLO el texto del post, sin explicaciones ni títulos.`;
+
+  const btn = document.getElementById('gen-btn');
+  const label = document.getElementById('btn-label');
+  const placeholder = document.getElementById('out-placeholder');
+  const outText = document.getElementById('out-text');
+  const outBadge = document.getElementById('out-network-badge');
+  const actions = document.getElementById('out-actions');
+
+  btn.disabled = true;
+  label.innerHTML = '<span style="display:flex;align-items:center;gap:8px;"><span class="spinner"></span>Generando...</span>';
+  placeholder.innerHTML = '<div class="dots-loader"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+  placeholder.style.display = 'flex';
+  outText.style.display = 'none';
+  outBadge.style.display = 'none';
+  actions.style.display = 'none';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || 'No se pudo generar el post. Intentá de nuevo.';
+
+    const nbClass = { LinkedIn:'nb-li', Instagram:'nb-ig', Facebook:'nb-fb' };
+    outBadge.innerHTML = `<span class="network-badge ${nbClass[network]}">${network}</span>`;
+    outBadge.style.display = 'block';
+    outText.textContent = text;
+    outText.style.display = 'block';
+    placeholder.style.display = 'none';
+    actions.style.display = 'flex';
+
+  } catch(e) {
+    placeholder.innerHTML = '<div class="output-placeholder"><div class="placeholder-text">Error de conexión. Verificá tu conexión e intentá de nuevo.</div></div>';
+    placeholder.style.display = 'flex';
+  }
+
+  btn.disabled = false;
+  label.textContent = 'Generar post con IA';
+}
+
+function regenerate() { generatePost(); }
+
+function copyPost() {
+  const text = document.getElementById('out-text').textContent;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => showToast('¡Texto copiado al portapapeles!')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('¡Texto copiado!');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+renderCalendar();
+</script>
+</body>
+</html>
